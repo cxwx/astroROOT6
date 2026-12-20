@@ -386,6 +386,12 @@ install(FILES ${CMAKE_BINARY_DIR}/libastroROOT_image_rdict.pcm DESTINATION bin/)
 # 的工程直接 include 源码树）。留档：
 # install(FILES ${IMG_HEADERS} DESTINATION include/image_lib)
 # M5 apps（可执行 → bin/；astroroot_app 产物名 astroroot）
+# PIL 参数文件 → share/astro_root6lite/parfiles（HEASOFT syspfiles 惯例：pil 2.2.1 的
+# PIL_find_pfiles 支持 "用户区;系统区" 两段式 PFILES——分号分界、区内冒号分隔、系统区
+# 只读兜底；不设 PFILES 时默认只搜 "."，无内置安装路径 → 必须靠环境变量对接）
+file(GLOB PAR_FILES ${CMAKE_CURRENT_SOURCE_DIR}/apps/*/*.par)
+install(FILES ${PAR_FILES} DESTINATION share/astro_root6lite/parfiles)
+
 install(TARGETS tf2tree tree2tf tfconvert tfdump tfasro_map
                 astroroot_app astro_image param_gui
         RUNTIME DESTINATION bin/)

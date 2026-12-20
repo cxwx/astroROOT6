@@ -55,22 +55,47 @@ when installed; the build works without it.
 
 ## Runtime conventions
 
-- PIL-style tools locate `<tool>.par` in the colon-separated `$PFILES`
-  directories — ready-made parameter files live in `apps/<tool>/` of this
-  repo, e.g. `PFILES=$PWD/apps/tfdump tfdump file=xxx.fits`
+- PIL-style tools locate `<tool>.par` via `$PFILES`, following the HEASOFT
+  two-part convention: `"$HOME/pfiles;$prefix/share/astro_root6lite/parfiles"`
+  — before the `;` is the writable user area (colon separates several dirs,
+  learn-mode writes land there), after it the read-only system area shipped
+  by this install. One-time setup:
+
+  ```sh
+  mkdir -p ~/pfiles
+  export PFILES="$HOME/pfiles;$HOME/software/install/share/astro_root6lite/parfiles"
+  ```
+
+  Without `PFILES` set, PIL falls back to the current directory only (it has
+  no built-in install path); the in-tree parameter files in `apps/<tool>/`
+  serve development and ctest.
 - q-mode parameters not given on the command line prompt on stdin; in batch,
   feed newlines to accept defaults
 
 ## Tools
 
+Day-to-day:
+
+| Tool | Purpose | Typical use |
+|---|---|---|
+| `astro_image` | FITS image viewer — hover reports the J2000 coords under the cursor, DS9 region overlays, box-zoom | `astro_image filename=m51.fits` |
+| `tfdump` | inspect a FITS file: elements, headers, data preview — the first tool to point at an unknown file | `tfdump file=xxx.fits` |
+| `tf2tree` | convert FITS tables into a ROOT TTree, then analyze with the ordinary ROOT toolchain | `tf2tree inFile=xxx.fits outFile=xxx.root` |
+
+Companions:
+
 | Tool | Purpose |
 |---|---|
-| `astroroot` | ROOT interactive interpreter with tf_container loaded |
-| `astro_image` | FITS image viewer (`filename=x.fits`, `--gui` for the parameter window) |
-| `tf2tree` / `tree2tf` | FITS(TF) ↔ ROOT TTree conversion, both directions |
-| `tfconvert` | interconvert FITS ↔ ASRO ↔ ROOT |
-| `tfdump` / `tfasro_map` | inspect TF(FITS) / ASRO file structure |
-| `param_gui` | demo of the parameter GUI |
+| `tree2tf` | back-conversion TTree → FITS (round trip is cell-identical; verified by the tests) |
+| `tfconvert` | interconvert FITS / ASRO / ROOT (`outFileType=fits/asro/root`) |
+
+ISDC heritage (rarely needed outside the OSA world):
+
+| Tool | Purpose |
+|---|---|
+| `astroroot` | ROOT interactive interpreter with the tf_container dictionaries pre-loaded — try `TFFile f("xxx.fits"); f.ls()` |
+| `tfasro_map` | inspect ASRO files (the ASRO-side `tfdump`) |
+| `param_gui` | demo of the parameter GUI: one `.par` file → a form window |
 
 Using the image classes directly from a ROOT macro:
 
