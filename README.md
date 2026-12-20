@@ -3,6 +3,9 @@
 A ROOT 6 port of AstroRoot 5.0 — a C++ library and tool set that brings
 astronomical FITS data into the ROOT ecosystem.
 Platforms: macOS arm64 / Linux LP64; C++20; ROOT ≥ 6.43.
+> Note: this project is a personal-use port from years past. The upstream
+> code remains © its original rights holders; for copyright concerns,
+> please open an issue.
 
 ## Origin (provenance)
 
@@ -89,7 +92,3 @@ img->Draw();   // shows on a canvas; hovering reports J2000 coords under the cur
   GPL-3
 - External libraries are used via dynamic linking; see the dependency list
   above for their licenses
-
-> Note: this project is a personal-use port from years past. The upstream
-> code remains © its original rights holders; for copyright concerns,
-> please open an issue.
