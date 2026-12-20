@@ -1,0 +1,26 @@
+# GUI _COMMON_, NAME_W:12
+file,f,q,"",,,"input file to convert"
+outFileType,s,q,"asro",fits|asro|root,,"output file format"
+name,s,q,"",,,"element name to convert (empty string = all in file)"
+cycle,i,q,0,0,999,"cycle number (0: first in file)"
+group,b,q,yes,yes,no,"all element of a group"
+sameDir,b,q,no,yes,no,"write output files in same directory as input files"
+outDir,s,q,"result",,,"directory of first output file"
+compLevel,i,q,1,0,9,"compression level of output file"
+logLevel,i,q,2,0|1|2|3,,"log level (0:none 1:group, 2:element, 3:both)"
+
+# GUI _FRAME_1, X:0.5, Y:0.5, W:93, H:10, NAME:Input
+
+# GUI file, W:80,  X:1,  Y:2
+# GUI name,        X:1,  Y:4.5
+# GUI cycle, W:10, X:1,  Y:7
+# GUI group,       X:50, Y:7
+
+# GUI _FRAME_2, X:0.5, Y:11, W:93, H:10, NAME:Output
+
+# GUI sameDir,      X:1,   Y:12 
+# GUI outDir,       X:1,   Y:14.5, W: 80, DISABLE: sameDir=yes
+# GUI outFileType,  X:1,   Y:17
+# GUI compLevel,    X:30,  Y:17, W:10, DISABLE: outFileType=fits
+# GUI logLevel,     X:60,  Y:17
+

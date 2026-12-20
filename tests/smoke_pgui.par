@@ -1,0 +1,8 @@
+# smoke_pgui 用参数文件（ISDC .par 7 字段：名,型,模式,默认,下限,上限,提示）
+# 各类型一样本：i/r/b/s/f + 一个 q（查询型，验证 GUI 交互）
+iters,i,h,7,0,999,"iterations"
+scale,r,h,2.5,0,10,"scale factor"
+clobber,b,h,yes,yes,no,"overwrite output?"
+name,s,h,"hello",,,"a string"
+infile,f,h,"in.fits",,,"input file"
+prompted,i,q,99,,,"interactive case"

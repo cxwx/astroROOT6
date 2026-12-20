@@ -1,0 +1,31 @@
+2012-03-02  Reiner Rohlfs  <reiner.rohlfs@unige.ch>
+	pil 2.2.1
+	* pil.c better test to accept "0." as input also on MAC
+	  (SPR 5023)
+
+2012-01-30  Reiner Rohlfs  <reiner.rohlfs@unige.ch>
+	pil 2.2
+	* pil_f90_api.f90 remove "USE	F90_UNIX" (SPR 5009)
+
+
+2007-03-09  Bruce O'Neel  <bruce.oneel@obs.unige.ch>
+	pil 2.1
+	* pil.c (PIL_file_copy): Update so that we exit with a clearer
+	message when the user .par file can't be created.  SPR 4424
+
+2006-04-25  Bruce O'Neel  <bruce.oneel@obs.unige.ch>
+	pil 1.9.11
+	* makeisdc1.in:  SCREW 1848 change so that cfortran.h isn't need.
+
+2006-01-25  Bruce O'Neel  <bruce.oneel@obs.unige.ch>
+	pil 1.9.10
+	* pil.c:  make pil_set_rl_def_value not do anything, SPR 4406.
+		This is primary for tiger
+
+2005-03-01  Bruce O'Neel  <bruce.oneel@obs.unige.ch>
+
+	* pil_f90_bind.c: SPR 3982, call a different function to allow
+	init a string before cfortran gets ahold of it.
+
+	* pil_f90_api.f90: SPR 3982, init a string
+

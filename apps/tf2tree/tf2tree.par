@@ -1,0 +1,57 @@
+# GUI _COMMON_, NAME_W:20
+inFile,f,q,,,,"intput file (*.fits, *.root or *.gadc)"
+outFile,f,q,,,,"output file (*.root)"
+
+all_data,b,h,yes,,,convert all data in file?
+element_name,s,q,,,,"element name to convert"
+cycle,i,q,0,0,999,cycle number (0: first in file)
+
+
+table_to_tree,b,h,yes,,,convert tables into trees
+name_convert,s,h,"TO_LOWER",TO_LOWER|TO_UPPER|NONE,,"convert names to upper / lower case"
+convert_to_underline,s,h,"-.",,,"characters to be converted to underline (_)"
+
+table_to_graph,b,h,no,,,convert table into a graph
+x_column,s,q,,,,"table column for X - axis"
+y_column,s,q,,,,"table column for Y - axis"
+x_err_col,s,q,,,,"table column for X - error"
+y_err_col,s,q,,,,"table column for Y - error"
+
+image_to_histogram,b,h,yes,,,convert image into a histogram
+histogram_type,s,h,"TH2D",TH1C|TH1S|TH1F|TH1D|TH2C|TH2S|TH2F|TH2D,,"type of ROOT histogram"
+
+image_to_tree,b,h,yes,,,convert image into a tree
+
+
+# GUI _FRAME_1, X:0.5, Y:0.5, W:93, H:10, NAME:Input
+
+# GUI inFile, 	          X: 1, Y: 2,    NAME_W: 10
+# GUI element_name,       X: 1, Y: 4.5,  DISABLE: all_data=yes
+# GUI cycle,       	  X: 1, Y: 7,    DISABLE: all_data=yes
+# GUI all_data,  	  X: 50,Y: 4.5, Z: main
+
+
+# GUI _FRAME_2, X:0.5, Y:10.5, W:103, H:17, NAME:Output
+# GUI outFile, 	        X: 1, Y: 12, NAME_W: 10
+# GUI name_convert,         X:1,  Y: 16,  W: 18, Z: main
+# GUI convert_to_underline, X:1,  Y: 19,  W: 18, Z: main
+
+# GUI _FOLDER_, TABS:table to tree | table to graph | image to histogram | image to tree
+# GUI _FOLDER_, X: 40, Y: 15, H: 8
+
+# GUI table_to_tree,	    X:2, Y: 1,      Z:table to tree
+
+
+# GUI table_to_graph,	    X:2,  Y: 1,     Z:table to graph
+# GUI x_column,             X:1,  Y: 4,     NAME_W:10,  W:20,  Z:table to graph, DISABLE: table_to_graph=no
+# GUI y_column,             X:1,  Y: 7,     NAME_W:10,  W:20,  Z:table to graph, DISABLE: table_to_graph=no
+# GUI x_err_col,            X:30, Y: 4,     NAME_W:10,  W:20,  Z:table to graph, DISABLE: table_to_graph=no
+# GUI y_err_col,            X:30, Y: 7,     NAME_W:10,  W:20,  Z:table to graph, DISABLE: table_to_graph=no
+
+
+
+# GUI image_to_histogram,   X:2, Y: 1,	    Z:image to histogram
+# GUI histogram_type,       X:2, Y: 4,      Z:image to histogram, DISABLE: image_to_histogram=no
+
+# GUI image_to_tree,        X:2, Y: 1,	    Z:image to tree
+

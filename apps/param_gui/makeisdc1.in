@@ -1,0 +1,28 @@
+
+# ======================= NAME OF ARCHIVE/TAR FILE  ======================
+#
+# If library is being built, then this usually is set to the name of the
+# library, like: dal, hello, ril, common, etc. Otherwise name is chosen
+# from names of executables/targets defined in this make file.
+
+TAR_FILE_NAME		= param_gui-1.0
+
+# ====================== ISDC SOFTWARE TREE BRANCH  ======================
+# 
+
+CPP_EXEC_1_NAME		= param_gui
+
+CPP_EXEC_1_OBJECTS	= param_gui_main.o
+
+CPP_EXEC_1_LIBRARIES	= -lastro ${ROOTGLIBS} -lASImage ${LAST_LIBS}
+
+${CPP_EXEC_1_NAME}:	${CPP_EXEC_1_OBJECTS}
+			${CXX}  ${ALL_CXX_CFLAGS} -o ${CPP_EXEC_1_NAME} ${CPP_EXEC_1_OBJECTS} ${ALL_CXX_LDFLAGS} ${CPP_EXEC_1_LIBRARIES}
+
+CLEAN_TARGETS		+= ${CPP_EXEC_1_NAME}
+ALL_TARGETS		+= ${CPP_EXEC_1_NAME}
+TO_INSTALL_BIN		+= ${CPP_EXEC_1_NAME}
+TO_INSTALL_PAR		+= 
+TO_INSTALL_HELP		+= ${CPP_EXEC_1_NAME}.ps
+
+

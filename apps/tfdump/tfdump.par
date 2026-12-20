@@ -1,0 +1,15 @@
+# GUI _COMMON_, NAME_W:9
+file,f,q,,,,"file to dump"
+header,b,q,yes,yes,no,dump headers
+name,s,q,,,,"element name to dump (empty string = all element)"
+cycle,i,q,0,0,999,cycle number (0: first in file)
+column,s,q,,,,"columns to dump (empty sting = all columns)"
+data,b,q,yes,yes,no,dump data
+
+# GUI file,  X: 1,  Y: 1,     W:80
+# GUI name,  X: 1,  Y: 4
+# GUI cycle, X: 50, Y: 4
+
+# GUI column, X: 1,  Y: 8
+# GUI header, X: 50, Y: 8
+# GUI data,   X: 50, Y: 10

@@ -1,0 +1,30 @@
+The tfasro_map program prints information about the data stored in 
+an ASRO file.
+
+There is one program parameter which defines the file name. It has 
+to be an ASRO file ( *.asro)
+
+The program prints its information about a file to standard output.
+
+Following columns per element are printed:
+
+   start position in file [byte]
+   length of element in file [byte]
+   compression factor
+   name of element
+   sub name of element (column name)
+   cycle number of element
+   class name of element
+
+
+Error Messages:
+  
+  error during reading parameters (-3003)
+        This  message  shows  that  the program cannot read its	parameter file  
+        tfasro_map.par.  Properly the environment variable PFILES is not set. 
+        PFILES should define the path  where  this parameter file is stored. 
+        During installation  of  the AstroROOT package this parameter file is 
+        copied to ${ISDC_ENV}/pfiles.
+        See also in the installation guide at point 3 for an example to set 
+	this environment variable. 
+

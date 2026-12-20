@@ -1,0 +1,117 @@
+
+TAR_FILE_NAME		= tf_container-1.1.5
+
+
+
+# Below is a place for your modifications ...
+LIB_SHORT_NAME		= tf
+
+LIB_FULL_NAME		= libtf.a
+
+LIB_OBJECTS		= TFError.o TFHeader.o TFIOElement.o TFNameConvert.o \
+			  TFVirtualIO.o TFRootIO.o \
+			  TFFitsIO.o TFFitsTblIO.o TFFitsImgIO.o \
+			  TFAsroFile.o TFAsroIO.o TFAsroMap.o \
+			  TFTable.o  TFColumn.o TFRowIterator.o \
+			  TFGroup.o TFFilePath.o TFGroupIterator.o TFNameSelect.o \
+			  TFImage.o \
+                          TFdict.o TFcoldict.o TFimgdict.o TFstrdict.o
+
+DICT_H			= TFError.h TFHeader.h TFIOElement.h TFRootIO.h TFFitsIO.h TFAsroIO.h TFAsroFile.h \
+                          TFTable.h TFGroup.h TFRowIterator.h TFNameConvert.h
+
+TFdict.cxx: 		TFLinkDef.h ${DICT_H}
+			rootcint -f TFdict.cxx -c ${DICT_H} TFLinkDef.h
+
+TFcoldict.cxx: 		TFColLinkDef.h TFColumn.h TFGroup.h
+			rootcint -f TFcoldict.cxx -c TFColumn.h TFGroup.h TFColLinkDef.h
+
+TFimgdict.cxx: 		TFImgLinkDef.h TFImage.h
+			rootcint -f TFimgdict.cxx -c TFImage.h TFImgLinkDef.h
+
+TFstrdict.cxx:		TFTStringLinkDef.h
+			rootcint -f TFstrdict.cxx -c TFTStringLinkDef.h
+
+OS = $(shell uname)
+
+${LIB_FULL_NAME}:	${LIB_OBJECTS}
+	@if [ "${OS}" = "SunOS" ] ; then \
+			echo "CC -xar -o o ${LIB_FULL_NAME} ${LIB_OBJECTS}"; \
+			CC -xar -o ${LIB_FULL_NAME} ${LIB_OBJECTS}; \
+	else \
+			echo "ar -rv ${LIB_FULL_NAME} ${LIB_OBJECTS}";	\
+			ar -rv ${LIB_FULL_NAME} ${LIB_OBJECTS};	\
+	fi
+
+
+ALL_TARGETS		+= ${LIB_FULL_NAME}
+CLEAN_TARGETS           += TFdict.cxx TFdict.h TFcoldict.cxx TFcoldict.h TFimgdict.cxx TFimgdict.h \
+			   TFstrdict.cxx TFstrdict.h
+TO_INSTALL_INC		+= TFColWrapper.h TFError.h TFFormat.h TFGroup.h TFHeader.h TFImage.h TFNameConvert.h \
+			   TFIOElement.h TFRowIterator.h TFTable.h TFColumn.h TFVirtualIO.h  TFAsroFile.h
+TO_INSTALL_LIB		+=
+TO_INSTALL_HELP		+= tf_container.ps
+
+
+TFFormat.h:	  TFError.h
+			touch TFFormat.h
+
+TFHeader.h:	  TFFormat.h
+			touch TFHeader.h
+			
+TFVirtualIO.h:	  TFColWrapper.h
+			touch TFVirtualIO.h
+
+TFFitsIO.h:	  TFVirtualIO.h
+			touch TFFitsIO.h
+
+TFRootIO.h:	  TFVirtualIO.h
+			touch TFRootIO.h
+
+TFAsroIO.h:	  TFAsroFile.h TFVirtualIO.h
+			touch TFAsroIO.h
+
+TFIOElement.h:	  TFHeader.h TFVirtualIO.h
+			touch TFIOElement.h
+
+TFImage.h:	  TFIOElement.h
+			touch TFImage.h
+
+TFTable.h:	  TFIOElement.h TFHeader.h TFColWrapper.h
+			touch TFTable.h
+
+TFColumn.h:	  TFTable.h TFHeader.h TFColWrapper.h TFNameConvert.h
+			touch TFColumn.h
+
+TFGroup.h:	  TFError.h TFTable.h TFColumn.h
+			touch TFGroup.h
+
+TFRowIterator.h:  TFTable.h
+			touch TFRowIterator.h
+
+
+
+TFHeader.o:	  	TFHeader.h TFError.h 
+TFIOElement.o:    	TFIOElement.h TFFitsIO.h TFRootIO.h TFAsroIO.h TFError.h
+TFNameConvert.o:	TFNameConvert.h
+TFError.o:        	TFError.h
+TFVirtualIO.o:    	TFVirtualIO.h TFIOElement.h 
+TFFitsIO.o:	  	TFFitsIO.h TFIOElement.h TFError.h TFGroup.h TFImage.h
+TFFitsImgIO.o:		TFFitsIO.h TFIOElement.h TFError.h TFImage.h
+TFFitsTblIO.o:		TFFitsIO.h TFError.h TFTable.h TFGroup.h
+TFRootIO.o:	  	TFRootIO.h TFIOElement.h TFTable.h TFColumn.h TFError.h
+TFAsroIO.o:	  	TFAsroIO.h TFIOElement.h TFTable.h TFColumn.h TFError.h
+TFAsroFile.o:  	  	TFAsroFile.h
+TFAsroMap.o:  	  	TFAsroFile.h
+
+
+
+TFTable.o:        	TFTable.h TFColumn.h TFError.h
+TFColumn.o:       	TFColumn.h TFError.h TFTable.h
+TFRowIterator.o:  	TFTable.h TFRowIterator.h TFColumn.h TFError.h
+TFFilePath.o:     	TFGroup.h
+TFGroup.o:	  	TFGroup.h TFError.h TFImage.h
+TFGroupIterator.o:  	TFGroup.h TFError.h
+TFNameSelect.o:		TFGroup.h
+TFImage.o:        	TFImage.h TFNameConvert.h
+

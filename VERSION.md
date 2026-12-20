@@ -1,0 +1,3 @@
+MAJ 6
+MIN 0
+PAT 0

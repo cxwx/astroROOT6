@@ -1,0 +1,62 @@
+# following examples of every data type without any attribute
+
+default int,i,q,,20,40,"integer entry without any attributes"
+default real,r,l,,2.34,4.56,"real entry without any attribute"
+default bool,b,l,yes,,,"boolean entry without any attribute"
+int combo box,i,l,30,20|30|40|50|60,,"combo box of integers"
+string combo,s,ql,"",raw|prepared|calibrated|,,"combo box of strings"
+default string,s,l,"string entry",,,"string entry without any attribut"
+default file,f,l,"file entry",,,"file entry without any attribute"
+
+# GUI _WINDOW_AD, NAME: advanced, X:15, Y: 2, W:15
+
+# GUI _COMMON_, NAME_W: 25
+
+enable,s,h,"integer",integer|real|boolean,,"enable / disable widgets"
+# GUI enable, Z: advanced,  X: 5, Y: 2 
+
+# GUI _COMMON_, NAME_W: 12
+min_eng,r,l,,200,400,"Define lower energy limit"
+l1_eng,r,l,,250,450,"Define 1. enery limit"
+l2_eng,r,l,,300,500,"Define 2. enery limit"
+max_eng,r,l,,350,550,"Define upper. enery limit"
+
+# GUI min_eng, Z: advanced, X: 2, Y: 7,    NAME: lower limit, DISABLE:enable=integer|boolean
+# GUI l1_eng,  Z: advanced, X: 2, Y: 9.5,  NAME: 1.    limit, DISABLE:enable=integer|boolean
+# GUI l2_eng,  Z: advanced, X: 2, Y: 12,   NAME: 2.    limit, DISABLE:enable=integer|boolean
+# GUI max_eng, Z: advanced, X: 2, Y: 14.5, NAME: upper limit, DISABLE:enable=integer|boolean
+# GUI _FRAME_ENG, Z: advanced, X:1, Y:5, W:30, H: 13, NAME: Energy limits in real values
+
+min_eng_i,i,l,,200,400,"Define lower energy limit"
+l1_eng_i,i,l,,250,450,"Define 1. enery limit"
+l2_eng_i,i,l,,300,500,"Define 2. enery limit"
+max_eng_i,i,l,,350,550,"Define upper. enery limit"
+
+
+# GUI min_eng_i, Z: advanced, X: 35, Y: 7,    NAME: lower limit, DISABLE:enable=real|boolean
+# GUI l1_eng_i,  Z: advanced, X: 35, Y: 9.5,  NAME: 1.    limit, DISABLE:enable=real|boolean
+# GUI l2_eng_i,  Z: advanced, X: 35, Y: 12,   NAME: 2.    limit, DISABLE:enable=real|boolean
+# GUI max_eng_i, Z: advanced, X: 35, Y: 14.5, NAME: upper limit, DISABLE:enable=real|boolean
+# GUI _FRAME_ENG_I, Z: advanced, X:34, Y:5, W:30, H: 13, NAME: Energy limits in integer values
+
+# GUI _COMMON_, NAME_W: 14
+min_eng_b,b,l,yes,,,"Use lower range"
+max_eng_b,b,l,no,,,"Use upper range"
+# GUI min_eng_b, Z: advanced, X: 68, Y: 12,   NAME: use minimum, DISABLE:enable=real|integer
+# GUI max_eng_b, Z: advanced, X: 68, Y: 14.5, NAME: use maximum, DISABLE:enable=real|integer
+# GUI _FRAME_ENG_B, Z: advanced, X:67, Y:10, W:32, H: 8, NAME: Energy range selectin
+
+# GUI _COMMON_, NAME_W: 25, TEXT_W:75, FILE_W:75
+# GUI _FOLDER_, Z: advanced, X: 0, Y: 20, TABS:input|output
+in_scw,s,l,"",,,"input science window"
+in_conversion_curve,s,l,"",,,"input conversion curve"
+in_calibration,s,l,"",,,"input calibratin table"
+# GUI in_scw, Z:input, DOL:1
+# GUI in_conversion_curve, Z:input, DOL:IBIS-CONV-MOD
+# GUI in_calibration, Z:input, DOL:3
+
+out_result,f,l,"",,,"output of calculations"
+# GUI out_result, Z:output, X:0, Y: 2, DOL:
+
+
+

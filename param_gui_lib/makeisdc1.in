@@ -1,0 +1,57 @@
+# ======================= NAME OF ARCHIVE/TAR FILE  ======================
+#
+# If library is being built, then this usually is set to the name of the
+# library, like: dal, hello, ril, common, etc. Otherwise name is chosen
+# from names of executables/targets defined in this make file.
+
+TAR_FILE_NAME		= param_gui_lib-1.2
+
+# ====================== ISDC SOFTWARE TREE BRANCH  ======================
+# 
+# Which branch do we belong to ? Needed for global install and include
+# directories calculation. Choose between ISDC_SYS_SW and ISDC_ANALYSIS_SW
+
+
+# Below is a place for your modifications ...
+
+
+LIB_SHORT_NAME		= param_gui
+
+LIB_FULL_NAME		= libparam_gui.a
+
+
+LIB_OBJECTS		= main_window.o tools.o widget.o \
+			  w_window.o w_combobox.o w_folder.o w_text.o \
+			  param_api.o
+
+
+OS = $(shell uname)
+
+${LIB_FULL_NAME}:	${LIB_OBJECTS}
+	@if [ "${OS}" = "SunOS" ] ; then \
+			echo "CC -xar -o o ${LIB_FULL_NAME} ${LIB_OBJECTS}"; \
+			CC -xar -o ${LIB_FULL_NAME} ${LIB_OBJECTS}; \
+	else \
+			echo "ar -rv ${LIB_FULL_NAME} ${LIB_OBJECTS}";	\
+			ar -rv ${LIB_FULL_NAME} ${LIB_OBJECTS};	\
+	fi
+
+ALL_TARGETS		+= ${LIB_FULL_NAME}
+CLEAN_TARGETS		+= 
+TO_INSTALL_INC		+= param_gui.h param_api.h
+TO_INSTALL_LIB		+= ${LIB_FULL_NAME}
+TO_INSTALL_EXTRA_GLOBAL +=
+
+
+# =================== END OF MAIN LIBRARY TARGET  ==========================
+
+
+
+main_window.o			: param_gui.h tools.h widget.h
+tools.o				: param_gui.h tools.h widget.h
+widget.o			: param_gui.h tools.h widget.h
+w_window.o			: param_gui.h tools.h widget.h
+w_combobox.o			: param_gui.h tools.h widget.h
+w_folder.o			: param_gui.h tools.h widget.h
+w_text.o			: param_gui.h tools.h widget.h
+param_api.o			: param_api.h param_gui.h

@@ -1,0 +1,8 @@
+filename,f,q,"",,,"input file with image data"
+extension,i,q,1,0,999,"extension number (0: use image name, 1: primary array, 2: first extension)"
+imagename,s,q,"",,,"extesnsion name of image (empty string = use extesnion number)"
+
+# GUI filename,  X: 0, Y: 2, W: 65, NAME_W: 10
+# GUI extension, X: 0, Y: 6, W: 7 , NAME_W: 10
+# GUI imagename, X: 19, Y: 6
+

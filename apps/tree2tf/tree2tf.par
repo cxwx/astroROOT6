@@ -1,0 +1,15 @@
+# GUI _COMMON_, NAME_W:20
+inFile,f,q,"omc.root",,,"intput file (*.root)"
+all_data,b,q,yes,,,"convert all data in file?"
+tree_name,s,q,"",,,"name of tree to be converted"
+
+outFile,f,q,"result.fits",,,"output file (*.fits, *.root or *.asro)"
+
+# GUI _FRAME_1, X:0.5, Y:0.5, W:93, H:8, NAME:Input
+# GUI inFile, 	          X: 1, Y: 2,    NAME_W: 10
+# GUI all_data,  	  X: 50,Y: 5
+# GUI tree_name,          X: 1, Y: 5,  DISABLE: all_data=yes
+
+# GUI _FRAME_2, X:0.5, Y:9, W:93, H:5, NAME:Output
+# GUI outFile, 	        X: 1, Y: 11,    NAME_W: 10
+

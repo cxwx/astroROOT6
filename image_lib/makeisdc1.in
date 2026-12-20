@@ -1,0 +1,29 @@
+# Below is a place for your modifications ...
+
+TAR_FILE_NAME		= image_lib-1.0
+
+CPP_EXEC_1_NAME		= 
+
+CPP_EXEC_1_OBJECTS	= astroImage.o astroRegion.o readRegion.o imagedict.o
+
+
+
+CLEAN_TARGETS		+= imagedict.cxx imagedict.h
+ALL_TARGETS		+= ${CPP_EXEC_1_OBJECTS}
+TO_INSTALL_BIN		+= 
+TO_INSTALL_PAR		+= 
+TO_INSTALL_INC		+= astroImage.h
+TO_INSTALL_HELP		+= astroImage.ps
+TO_INSTALL_EXTRA_GLOBAL += 
+TO_INSTALL_EXTRA_GLOBAL += 
+
+
+imagedict.cxx: 		imageLinkDef.h astroImage.h astroRegion.h
+			rootcint -f imagedict.cxx -c -I${ISDC_ENV}/include astroImage.h astroRegion.h imageLinkDef.h
+
+
+astroImage.o:	astroImage.h astroRegion.h
+astroRegion.o:	astroImage.h astroRegion.h
+redRegion.o:	astroImage.h astroRegion.h
+imageTest.o:	astroImage.h
+

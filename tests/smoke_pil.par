@@ -1,0 +1,8 @@
+# 冒烟测试用参数文件（ISDC .par 格式：名,型,模式,默认,下限,上限,提示 —— 7 字段）
+# 模式：h=hidden(从不问) q=query(问终端) a=auto l=learn
+infile,f,h,"in.fits",,,"input file"
+outfile,f,h,"out.fits",,,"output file"
+clobber,b,h,no,yes,no,"overwrite output?"
+iters,i,h,5,0,999,"iterations"
+scale,r,h,1.0,0.0,10.0,"scale factor"
+prompted,i,q,42,,,"interactive case (piped newline = default)"
