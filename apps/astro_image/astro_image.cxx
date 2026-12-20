@@ -13,6 +13,7 @@
 #include <TFile.h>
 #include <TApplication.h>
 #include <TCanvas.h>
+#include <TEnv.h>
 
 #include "pil.h"
 #include "param_api.h"
@@ -82,6 +83,12 @@ int main(int argc, char ** argv)
    UInt_t   extension;
    char     imageName[40];
 
+   // ROOT6: 默认 web canvas（浏览器画布）不支持 TASImage 的 NDC 装饰线，实测刷 9 条
+   // "Error in <DrawLineNDC>: Not supported correctly"。指回传统 canvas——只改本进程
+   // gEnv，不写用户的 .rootrc（用户 2026-12-20 要求配在程序里）。须在第一个 TCanvas
+   // 之前设置（TCanvas 构造时才读 Canvas.Name）。
+   gEnv->SetValue("Canvas.Name", "TRootCanvas");
+
 	// ROOT6: TApplication 构造时会把 CLI 上的 filename=xxx 当作要打开的文件吃掉，
 	// 原先先构造后取参 → PIL 永远提示 filename（实测踩过）。改为取参之后构造：
 	// TApplication theApp("imageDisplay", &argc, argv);
@@ -107,7 +114,11 @@ int main(int argc, char ** argv)
    // draw the image and set the title of the window to the image name
    img->Draw();
    win->SetTitle(img->GetName());
-   
+
+   // ROOT6: 进事件循环前强制重绘——Cocoa TRootCanvas 不主动 Expose，首次显示可能
+   // 是空白窗口（canvas 内容在、窗口白板，点一下才出图；2026-12-20 实测）
+   win->Update();
+
    TFError::PrintErrors();
 
    theApp.Run();
